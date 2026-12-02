@@ -1,5 +1,5 @@
-/* Boo FF P12:3 – service worker. Version 1.27-3685eed3 */
-const VERSION = "1.27-3685eed3";
+/* Boo FF P12:3 – service worker. Version 1.31-a006effc */
+const VERSION = "1.31-a006effc";
 const APP = "boo-p12-app-" + VERSION, FILES = "boo-p12-files", FONTS = "boo-p12-fonts";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   // Encrypted downloads: network first, fall back to the last downloaded copy
   if (url.pathname.includes("/files/")) {
-    e.respondWith(fetch(req).then((r) => { if (r.ok) caches.open(FILES).then((c) => c.put(req, r.clone())); return r; }).catch(() => caches.match(req)));
+    e.respondWith(fetch(req).then((r) => { if (r.ok) caches.open(FILES).then((c) => c.put(req, r.clone())); return r; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   // App shell (index.html and icons): cache first – works without network
