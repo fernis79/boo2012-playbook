@@ -1,5 +1,5 @@
-/* Boo FF P12:3 – service worker. Version 1.57-272986fe */
-const VERSION = "1.57-272986fe";
+/* Boo FF P12:3 – service worker. Version 1.58-4986c42a */
+const VERSION = "1.58-4986c42a";
 const APP = "boo-p12-app-" + VERSION, FILES = "boo-p12-files", FONTS = "boo-p12-fonts";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon.png"];
 
